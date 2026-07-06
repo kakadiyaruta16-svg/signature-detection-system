@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Verify Signature | SignSecure</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/responsive.css') }}">
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<img src="{{ url_for('static', filename='images/logo.png') }}">
+
+<!-- Google Fonts -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Bootstrap -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+ <!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<!-- Main Script -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<!-- AOS -->
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/responsive.css') }}">
+
+</head>
+
+<body>
+
+<!-- ===================== NAVBAR START ===================== -->
+
+<nav class="navbar navbar-expand-lg custom-navbar fixed-top">
+    
+    
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+
+            <div class="logo-box">
+                <i class="bi bi-shield-check"></i>
+            </div>
+
+            <div class="logo-text">
+                <h4>SignSecure</h4>
+                <span>AI Signature Verification</span>
+            </div>
+
+        </a>
+
+        <!-- Mobile Button -->
+        <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse justify-content-end"
+            id="navbar">
+
+            <ul class="navbar-nav align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('home') }}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('about') }}">
+                        About
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="{{ url_for('verify') }}">
+                        Verify
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('contact') }}">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="nav-buttons ms-lg-4">
+
+                <a href="{{ url_for('login') }}"
+                    class="btn btn-login">
+                    Login
+                </a>
+
+                <a href="{{ url_for('register') }}"
+                    class="btn btn-register">
+                    Get Started
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ===================== NAVBAR END ===================== -->
+
+<!--================ VERIFY HERO =================-->
+
+<section class="verify-section">
+
+<div class="verify-shape shape1"></div>
+<div class="verify-shape shape2"></div>
+<div class="verify-shape shape3"></div>
+
+<div class="container">
+
+<div class="row align-items-center min-vh-100">
+
+<!-- LEFT SIDE -->
+
+<div class="col-lg-6">
+
+<div class="verify-content">
+
+<span class="hero-tag">
+
+<i class="bi bi-shield-check"></i>
+
+AI Verification
+
+</span>
+
+<h1>
+
+Verify Your
+
+<span>Signature</span>
+
+Instantly
+
+</h1>
+
+<p>
+
+Upload a signature image and compare it with the stored
+signature using Artificial Intelligence and Machine Learning.
+
+</p>
+
+<div class="verify-features">
+
+<div>
+
+<i class="bi bi-check-circle-fill"></i>
+
+97% Verification Accuracy
+
+</div>
+
+<div>
+
+<i class="bi bi-check-circle-fill"></i>
+
+
+Real-Time AI Detection
+
+</div>
+
+<div>
+
+<i class="bi bi-check-circle-fill"></i>
+
+Fraud Prevention
+
+</div>
+
+<div>
+
+<i class="bi bi-check-circle-fill"></i>
+
+Secure Verification
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="col-lg-6">
+
+<div class="verify-card">
+
+<div class="text-center mb-4">
+
+<div class="verify-icon">
+
+<i class="bi bi-patch-check-fill"></i>
+
+</div>
+
+<h2>
+
+Verify Signature
+
+</h2>
+
+<p>
+
+Upload Signature for AI Verification
+
+</p>
+
+</div>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="alert alert-info text-center">
+    {% for message in messages %}
+        {{ message }}
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %} 
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="mb-3">
+
+<label>User ID</label>
+
+<input
+type="text"
+name="userid"
+class="form-control"
+placeholder="Enter User ID"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Select Stored Signature</label>
+
+<select class="form-select" name="category" required>
+
+<option value="">Select Signature</option>
+<option value="Official">Official</option>
+<option value="Personal">Personal</option>
+<option value="Bank">Bank</option>
+<option value="Legal">Legal</option>
+
+</select>
+
+</div>
+
+<div class="mb-4">
+
+<label>Upload Signature Image</label>
+
+<input
+type="file"
+name="signature"
+class="form-control"
+required>
+</div>
+
+<button
+type="submit"
+class="btn verify-btn w-100">
+
+<i class="bi bi-cpu-fill"></i>
+
+Start AI Verification
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--================ VERIFICATION RESULT START =================-->
+
+<section class="verification-result">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="section-tag">
+
+AI RESULT
+
+</span>
+
+<h2 class="section-title">
+
+Signature <span>Comparison</span>
+
+</h2>
+
+<p class="section-subtitle">
+
+Artificial Intelligence compares both signatures and generates an accurate result.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<!-- Stored Signature -->
+
+<div class="col-lg-4">
+
+<div class="signature-box">
+
+<div class="signature-header">
+
+<h4>
+
+<i class="bi bi-file-earmark-check-fill"></i>
+
+Stored Signature
+
+</h4>
+
+</div>
+
+<div class="preview-box">
+
+{% if stored_image %}
+
+<img src="{{ url_for('static', filename='uploads/' + stored_image) }}"
+     class="img-fluid"
+     style="max-height:220px;">
+
+{% else %}
+
+<i class="bi bi-pencil"></i>
+<p>Stored Signature Preview</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Uploaded Signature -->
+
+<div class="col-lg-4">
+
+<div class="signature-box">
+
+<div class="signature-header">
+
+<h4>
+
+<i class="bi bi-upload"></i>
+
+Uploaded Signature
+
+</h4>
+
+</div>
+
+<div class="preview-box">
+
+{% if uploaded_image %}
+
+<img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}"
+     class="img-fluid"
+     style="max-height:220px;">
+
+{% else %}
+
+<i class="bi bi-image"></i>
+<p>Uploaded Signature Preview</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- AI Result -->
+
+<div class="col-lg-4">
+
+<div class="result-card">
+
+<div class="accuracy-circle">
+{% if percentage %}
+{{ percentage }}%
+{% else %}
+0%
+{% endif %}
+</div>
+
+<h3>
+{% if result %}
+{{ result }}
+{% else %}
+Waiting for Verification
+{% endif %}
+</h3>
+
+<p>
+
+AI found a very high similarity between both signatures.
+
+</p>
+
+<div class="result-status success">
+{% if result %}
+{{ result }}
+{% else %}
+No Result
+{% endif %}
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!--================ AI ANALYSIS =================-->
+
+<section class="analysis-section">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<div class="analysis-card">
+
+<h3>
+
+Verification Details
+
+</h3>
+
+<ul>
+
+<li>
+
+<i class="bi bi-check-circle-fill"></i>
+
+Pattern Matching : 99%
+
+</li>
+
+<li>
+
+<i class="bi bi-check-circle-fill"></i>
+
+Stroke Analysis : 97%
+
+</li>
+
+<li>
+
+<i class="bi bi-check-circle-fill"></i>
+
+Pressure Similarity : 96%
+
+</li>
+
+<li>
+
+<i class="bi bi-check-circle-fill"></i>
+
+Shape Detection : 98%
+
+</li>
+
+<li>
+
+<i class="bi bi-check-circle-fill"></i>
+
+Overall Confidence : 98%
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="analysis-card">
+
+<h3>
+
+Verification Process
+
+</h3>
+
+<div class="progress mb-4">
+
+<div class="progress-bar bg-primary"
+
+style="width:100%;">
+
+Image Processing
+
+</div>
+
+</div>
+
+<div class="progress mb-4">
+
+<div class="progress-bar bg-success"
+
+style="width:100%;">
+
+Feature Extraction
+
+</div>
+
+</div>
+
+<div class="progress mb-4">
+
+<div class="progress-bar bg-warning"
+
+style="width:98%;">
+
+AI Matching
+
+</div>
+
+</div>
+
+<div class="progress">
+
+<div class="progress-bar bg-info"
+
+style="width:98%;">
+
+Result Generated
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--================ VERIFICATION HISTORY START =================-->
+
+<section class="verification-history">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-tag">
+
+                Verification History
+
+            </span>
+
+            <h2 class="section-title">
+
+                Recent <span>Verification Records</span>
+
+            </h2>
+
+        </div>
+
+        <div class="history-table">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>User ID</th>
+
+                            <th>Document</th>
+
+                            <th>Date</th>
+
+                            <th>Accuracy</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>USR001</td>
+
+                            <td>Bank Form</td>
+
+                            <td>23 Jun 2026</td>
+
+                            <td>98%</td>
+
+                            <td><span class="status success">Verified</span></td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>USR002</td>
+
+                            <td>Agreement</td>
+
+                            <td>22 Jun 2026</td>
+
+                            <td>96%</td>
+
+                            <td><span class="status success">Verified</span></td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>USR003</td>
+
+                            <td>Official Letter</td>
+
+                            <td>21 Jun 2026</td>
+
+                            <td>82%</td>
+
+                            <td><span class="status pending">Review</span></td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!--================ CTA START =================-->
+
+<section class="verify-cta">
+
+    <div class="container">
+
+        <div class="verify-cta-box">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-8">
+
+                    <h2>
+
+                        Download Your
+
+                        <span>Verification Report</span>
+
+                    </h2>
+
+                    <p>
+
+                        Save the verification result as a PDF report or continue
+                        with another signature verification.
+
+                    </p>
+
+                </div>
+
+                <div class="col-lg-4 text-lg-end text-center">
+
+                    <a href="#" class="download-btn">
+
+                        <i class="bi bi-download me-2"></i>
+
+                        Download Report
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!--================ FOOTER START =================-->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <div class="col-lg-4">
+
+                <h3 class="footer-logo">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    SignSecure
+
+                </h3>
+
+                <p>
+
+                    AI Powered Signature Verification System using
+                    Machine Learning and Image Processing.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <h5>Quick Links</h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="about.html">About</a></li>
+
+                    <li><a href="dashboard.html">Dashboard</a></li>
+
+                    <li><a href="contact.html">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <h5>Services</h5>
+
+                <ul class="footer-links">
+
+                    <li>AI Verification</li>
+
+                    <li>Signature Analysis</li>
+
+                    <li>Cloud Storage</li>
+
+                    <li>Analytics</li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <h5>Contact</h5>
+
+                <p>
+
+                    <i class="bi bi-envelope-fill"></i>
+
+                    info@signsecure.com
+
+                </p>
+
+                <p>
+
+                    <i class="bi bi-telephone-fill"></i>
+
+                    +91 9876543210
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+
+            <p>
+
+                © 2026 SignSecure. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS -->
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+
+duration:1000,
+
+once:true
+
+});
+
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Save Signature | SignSecure</title>
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/responsive.css') }}">
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<img src="{{ url_for('static', filename='images/logo.png') }}">
+
+<!-- Google Font -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Bootstrap -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<!-- AOS -->
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/responsive.css') }}">
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<!-- Main Script -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+
+</head>
+
+<body>
+
+<!--================ NAVBAR =================-->
+
+<!-- ===================== NAVBAR START ===================== -->
+
+<nav class="navbar navbar-expand-lg custom-navbar fixed-top">
+
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+
+            <div class="logo-box">
+                <i class="bi bi-shield-check"></i>
+            </div>
+
+            <div class="logo-text">
+                <h4>SignSecure</h4>
+                <span>AI Signature Verification</span>
+            </div>
+
+        </a>
+
+        <!-- Mobile Button -->
+        <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse justify-content-end"
+            id="navbar">
+
+            <ul class="navbar-nav align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="{{ url_for('home') }}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('about') }}">
+                        About
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('verify') }}">
+                        Verify
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('contact') }}">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="nav-buttons ms-lg-4">
+
+                <a href="{{ url_for('login') }}"
+                    class="btn btn-login">
+                    Login
+                </a>
+
+                <a href="{{ url_for('register') }}"
+                    class="btn btn-register">
+                    Get Started
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ===================== NAVBAR END ===================== -->
+
+<!--================ SAVE SIGNATURE START =================-->
+
+<section class="save-signature-section">
+
+<div class="save-shape shape1"></div>
+<div class="save-shape shape2"></div>
+<div class="save-shape shape3"></div>
+
+<div class="container">
+
+<div class="row align-items-center min-vh-100">
+
+<!-- Left Side -->
+
+<div class="col-lg-6">
+
+<div class="save-content">
+
+<span class="hero-tag">
+
+<i class="bi bi-shield-check"></i>
+
+Secure Storage
+
+</span>
+
+<h1>
+
+Save Your
+
+<span>Digital Signature</span>
+
+</h1>
+
+<p>
+
+Upload your handwritten signature securely.
+Our AI system stores signatures safely and prepares
+them for intelligent verification.
+
+</p>
+
+<div class="save-features">
+
+<div>
+
+<i class="bi bi-check-circle-fill"></i>
+
+Encrypted Cloud Storage
+
+</div>
+
+<div>
+
+<i class="bi bi-check-circle-fill"></i>
+
+AI Ready Dataset
+
+</div>
+
+<div>
+
+<i class="bi bi-check-circle-fill"></i>
+
+Fast Upload
+
+</div>
+
+<div>
+
+<i class="bi bi-check-circle-fill"></i>
+
+Highly Secure
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Right Side -->
+
+<div class="col-lg-6">
+
+<div class="save-card">
+
+<div class="text-center mb-4">
+
+<div class="save-icon">
+
+<i class="bi bi-cloud-upload-fill"></i>
+
+</div>
+
+<h2>
+
+Save Signature
+
+</h2>
+
+<p>
+
+Upload your signature image
+
+</p>
+
+</div>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="alert alert-success text-center mt-3">
+    {% for message in messages %}
+        {{ message }}
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<form method="POST" enctype="multipart/form-data">
+
+    <div class="mb-3">
+
+        <label>Full Name</label>
+
+        <input
+            type="text"
+            name="fullname"
+            class="form-control"
+            placeholder="Enter Full Name"
+            required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>User ID</label>
+
+        <input
+            type="text"
+            name="userid"
+            class="form-control"
+            placeholder="Enter User ID"
+            required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Upload Signature</label>
+
+        <input
+            type="file"
+            name="signature"
+            class="form-control"
+            accept=".png,.jpg,.jpeg"
+            required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Signature Category</label>
+
+        <select
+            name="category"
+            class="form-select"
+            required>
+
+            <option value="">Select Category</option>
+            <option value="Official">Official</option>
+            <option value="Personal">Personal</option>
+            <option value="Bank">Bank</option>
+            <option value="Legal">Legal</option>
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Description</label>
+
+        <textarea
+            rows="4"
+            name="description"
+            class="form-control"
+            placeholder="Optional Notes"></textarea>
+
+    </div>
+
+    <button type="submit" class="btn save-btn w-100">
+
+        <i class="bi bi-cloud-arrow-up-fill"></i>
+
+        Save Signature
+
+    </button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--================ HOW IT WORKS START =================-->
+
+<section class="how-it-works">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="section-tag">
+
+WORKFLOW
+
+</span>
+
+<h2 class="section-title">
+
+How It <span>Works</span>
+
+</h2>
+
+<p class="section-subtitle">
+
+Store your signature securely in just three simple steps.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="work-card">
+
+<div class="work-icon">
+
+<i class="bi bi-upload"></i>
+
+</div>
+
+<h3>Upload</h3>
+
+<p>
+
+Choose your signature image in JPG, PNG or JPEG format.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="work-card">
+
+<div class="work-icon">
+
+<i class="bi bi-cpu-fill"></i>
+
+</div>
+
+<h3>AI Processing</h3>
+
+<p>
+
+Our AI preprocesses and securely stores your signature.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="work-card">
+
+<div class="work-icon">
+
+<i class="bi bi-check-circle-fill"></i>
+
+</div>
+
+<h3>Ready</h3>
+
+<p>
+
+Your signature is now ready for verification anytime.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!--================ SIGNATURE PREVIEW =================-->
+
+<section class="preview-section">
+
+<div class="container">
+
+<div class="preview-card">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h2>
+
+Signature Preview
+
+</h2>
+
+<p>
+
+After uploading, your signature preview will appear here.
+
+</p>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="preview-box">
+
+<i class="bi bi-image"></i>
+
+<h4>No Preview Available</h4>
+
+<p>
+
+Upload a signature to preview it.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!--================ SECURITY FEATURES =================-->
+
+<section class="security-section">
+
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-lg-3">
+
+<div class="security-card">
+
+<i class="bi bi-shield-lock-fill"></i>
+
+<h4>Encrypted Storage</h4>
+
+<p>
+
+AES encrypted signature storage.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="security-card">
+
+<i class="bi bi-cloud-check-fill"></i>
+
+<h4>Cloud Backup</h4>
+
+<p>
+
+Automatic cloud synchronization.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="security-card">
+
+<i class="bi bi-fingerprint"></i>
+
+<h4>AI Recognition</h4>
+
+<p>
+
+Machine Learning powered recognition.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="security-card">
+
+<i class="bi bi-lightning-fill"></i>
+
+<h4>Fast Processing</h4>
+
+<p>
+
+Verification within seconds.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!--================ CTA =================-->
+
+<section class="register-cta">
+
+<div class="container">
+
+<div class="register-cta-box">
+
+<div class="row align-items-center">
+
+<div class="col-lg-8">
+
+<h2>
+
+Signature Saved?
+
+<span>Verify It Now</span>
+
+</h2>
+
+<p>
+
+Proceed to AI verification and compare signatures with high accuracy.
+
+</p>
+
+</div>
+
+<div class="col-lg-4 text-lg-end text-center">
+
+<a href="verify.html" class="register-login-btn">
+
+Verify Signature
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!--================ FOOTER =================-->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="text-center">
+
+<h3 class="footer-logo">
+
+<i class="bi bi-shield-check"></i>
+
+SignSecure
+
+</h3>
+
+<p>
+
+AI Powered Signature Verification System
+
+</p>
+
+<hr>
+
+<p>
+
+© 2026 SignSecure. All Rights Reserved.
+
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+duration:1000,
+once:true
+});
+
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

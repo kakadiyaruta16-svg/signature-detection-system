@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Login | SignSecure AI Signature Verification System">
+
+    <meta name="keywords" content="Login, AI, Signature Verification">
+
+    <title>Login | SignSecure</title>
+
+   <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/responsive.css') }}">
+   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <img src="{{ url_for('static', filename='images/logo.png') }}">
+    
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- AOS Animation -->
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+     <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Main Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Responsive CSS -->
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/responsive.css') }}">
+
+</head>
+
+<body>
+
+<!--================ LOGIN HERO START ================-->
+
+<section class="login-section">
+
+    <div class="login-shape shape1"></div>
+    <div class="login-shape shape2"></div>
+    <div class="login-shape shape3"></div>
+
+    <div class="container">
+
+        <div class="row align-items-center min-vh-100">
+
+            <!-- Left Side -->
+
+            <div class="col-lg-6">
+
+                <div class="login-content">
+
+                    <span class="hero-tag">
+
+                        <i class="bi bi-stars"></i>
+
+                        Welcome Back
+
+                    </span>
+
+                    <h1>
+
+                        Secure Login to
+
+                        <span>SignSecure</span>
+
+                    </h1>
+
+                    <p>
+
+                        Access your AI-powered Signature Verification Dashboard.
+                        Verify signatures, manage records and protect important
+                        documents with advanced security.
+
+                    </p>
+
+                    <div class="login-features">
+
+                        <div>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            AI Powered Verification
+
+                        </div>
+
+                        <div>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Fast & Secure Authentication
+
+                        </div>
+
+                        <div>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Cloud Database Support
+
+                        </div>
+
+                        <div>
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            24×7 System Availability
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right Side -->
+
+            <div class="col-lg-6">
+
+                <div class="login-card">
+
+                    <div class="text-center mb-4">
+
+                        <div class="login-icon">
+
+                            <i class="bi bi-person-circle"></i>
+
+                        </div>
+
+                        <h2>
+
+                            Login Account
+
+                        </h2>
+
+                        <p>
+
+                            Sign in to continue
+
+                        </p>
+
+                    </div>
+                    
+                  <form method="POST" action="{{ url_for('login') }}">
+
+    <div class="mb-4">
+
+        <label>Email Address</label>
+
+        <div class="input-box">
+
+            <i class="bi bi-envelope-fill"></i>
+
+            <input
+                type="email"
+                name="email"
+                class="form-control"
+                placeholder="Enter your email"
+                required>
+
+        </div>
+
+    </div>
+
+    <div class="mb-4">
+
+        <label>Password</label>
+
+        <div class="input-box">
+
+            <i class="bi bi-lock-fill"></i>
+
+            <input
+                type="password"
+                name="password"
+                class="form-control"
+                placeholder="Enter your password"
+                required>
+
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <div>
+
+            <input type="checkbox">
+
+            Remember Me
+
+        </div>
+
+        <a href="{{ url_for('forgot_password') }}">
+            Forgot Password?
+        </a>
+
+    </div>
+
+    <button type="submit" class="btn login-btn w-100">
+
+        Login Now
+
+    </button>
+
+    <div class="text-center mt-4">
+
+        Don't have an account?
+
+        <a href="{{ url_for('register') }}">
+
+            Register
+
+        </a>
+
+    </div>
+
+</form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================ LOGIN HERO END ================-->
+
+<!--================ TRUST SECTION START ================-->
+
+<section class="login-trust">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-tag">
+
+                WHY TRUST US
+
+            </span>
+
+            <h2 class="section-title">
+
+                Secure Login Experience
+
+            </h2>
+
+            <p class="section-subtitle">
+
+                Every login is protected with modern security standards,
+                AI-powered verification and encrypted authentication.
+
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <div class="trust-card">
+
+                    <div class="trust-icon">
+
+                        <i class="bi bi-shield-lock-fill"></i>
+
+                    </div>
+
+                    <h4>Advanced Security</h4>
+
+                    <p>
+
+                        Secure encrypted authentication keeps user accounts
+                        protected from unauthorized access.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="trust-card">
+
+                    <div class="trust-icon">
+
+                        <i class="bi bi-lightning-charge-fill"></i>
+
+                    </div>
+
+                    <h4>Fast Login</h4>
+
+                    <p>
+
+                        Optimized authentication provides quick access to
+                        your verification dashboard.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="trust-card">
+
+                    <div class="trust-icon">
+
+                        <i class="bi bi-patch-check-fill"></i>
+
+                    </div>
+
+                    <h4>Verified Platform</h4>
+
+                    <p>
+
+                        Trusted by students, organizations and institutions
+                        for reliable AI-based signature verification.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================ TRUST SECTION END ================-->
+
+<!--================ LOGIN CTA START ================-->
+
+<section class="login-cta">
+
+    <div class="container">
+
+        <div class="login-cta-box">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-8">
+
+                    <h2>
+
+                        New to <span>SignSecure?</span>
+
+                    </h2>
+
+                    <p>
+
+                        Create your account and experience AI-powered signature
+                        verification with advanced security, real-time processing,
+                        and an intuitive dashboard.
+
+                    </p>
+
+                </div>
+
+                <div class="col-lg-4 text-lg-end text-center mt-4 mt-lg-0">
+
+                    <a href="register.html" class="btn register-now-btn">
+
+                        Create Account
+
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================ LOGIN CTA END ================-->
+
+
+<!--================ FOOTER START ================-->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row gy-5">
+
+            <div class="col-lg-4">
+
+                <h3 class="footer-logo">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    SignSecure
+
+                </h3>
+
+                <p>
+
+                    AI Powered Signature Verification System that delivers
+                    secure, reliable and accurate authentication using
+                    Machine Learning and Image Processing.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <h5>Quick Links</h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="about.html">About</a></li>
+
+                    <li><a href="login.html">Login</a></li>
+
+                    <li><a href="register.html">Register</a></li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <h5>Services</h5>
+
+                <ul class="footer-links">
+
+                    <li>AI Verification</li>
+
+                    <li>Signature Matching</li>
+
+                    <li>Cloud Storage</li>
+
+                    <li>Dashboard Analytics</li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <h5>Contact</h5>
+
+                <p>
+
+                    <i class="bi bi-envelope-fill"></i>
+
+                    info@signsecure.com
+
+                </p>
+
+                <p>
+
+                    <i class="bi bi-telephone-fill"></i>
+
+                    +91 9876543210
+
+                </p>
+
+                <div class="footer-social">
+
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+
+                    <a href="#"><i class="bi bi-github"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+
+            <p>
+
+                © 2026 SignSecure. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!--================ FOOTER END ================-->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></>
+
+<!-- AOS -->
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+
+duration:1000,
+
+once:true
+
+});
+
+</script>
+
+<!-- Main JS -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
